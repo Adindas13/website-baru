@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Dashboard administrasi klinik untuk melihat dan menambahkan data pasien."
+    />
+    <title>Dashboard — Klinik Sehat</title>
+    <link
+      rel="icon"
+      href="favicon.svg"
+      type="image/svg+xml"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigasi utama">
+        <a class="brand" href="#beranda" aria-label="Klinik Sehat, beranda">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M13 5h6v8h8v6h-8v8h-6v-8H5v-6h8V5Z" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>klinik<span>sehat</span></strong>
+            <small>ADMINISTRASI KLINIK</small>
+          </span>
+        </a>
+
+        <div class="nav-label">MENU UTAMA</div>
+        <nav class="main-nav">
+          <a class="nav-link active" href="#beranda" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1.5" /><rect x="14" y="3" width="7" height="5" rx="1.5" /><rect x="14" y="12" width="7" height="9" rx="1.5" /><rect x="3" y="15" width="7" height="6" rx="1.5" /></svg>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-link" href="#daftar-pasien">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M3 20v-1.5a6 6 0 0 1 12 0V20M17 11a3.5 3.5 0 1 0-1.4-6.7M18 14a5 5 0 0 1 3 4.5V20" /></svg>
+            <span>Data Pasien</span>
+            <span class="nav-count" id="nav-patient-count">06</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <span class="help-icon" aria-hidden="true">?</span>
+            <strong>Butuh bantuan?</strong>
+            <p>Hubungi administrator klinik untuk bantuan penggunaan.</p>
+            <a href="mailto:admin@kliniksehat.example">Hubungi kami <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="profile">
+            <div class="avatar avatar-admin">AS</div>
+            <div class="profile-info">
+              <strong>Admin Sehat</strong>
+              <span>Administrator</span>
+            </div>
+            <button class="icon-button profile-menu" type="button" aria-label="Menu profil">···</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="beranda">
+        <header class="topbar">
+          <a class="mobile-brand" href="#beranda" aria-label="Klinik Sehat, beranda">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <strong>klinik<span>sehat</span></strong>
+          </a>
+          <div class="breadcrumb"><span>Halaman</span><span class="breadcrumb-divider">/</span><strong>Dashboard</strong></div>
+          <div class="topbar-actions">
+            <span class="today-label" id="today-label"></span>
+            <button class="icon-button notification-button" type="button" aria-label="Notifikasi">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
+              <span class="notification-dot"></span>
+            </button>
+            <div class="avatar avatar-top">AS</div>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="welcome-row">
+            <div>
+              <div class="eyebrow"><span class="live-dot"></span> RINGKASAN KLINIK</div>
+              <h1>Selamat pagi, Admin <span class="wave" aria-hidden="true">✦</span></h1>
+              <p class="welcome-subtitle">Berikut ringkasan aktivitas klinik hari ini.</p>
+            </div>
+            <button class="primary-button" id="open-patient-form" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              Tambah pasien
+            </button>
+          </section>
+
+          <section class="stats-grid" aria-label="Ringkasan pasien">
+            <article class="stat-card">
+              <div class="stat-top"><span>Total pasien</span><span class="stat-icon mint"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M3 20v-1.5a6 6 0 0 1 12 0V20M17 11a3.5 3.5 0 1 0-1.4-6.7M18 14a5 5 0 0 1 3 4.5V20" /></svg></span></div>
+              <div class="stat-value" id="total-patients">06</div>
+              <div class="stat-note"><span class="note-dot green"></span>Terdaftar di klinik</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Pasien hari ini</span><span class="stat-icon lavender"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg></span></div>
+              <div class="stat-value" id="today-patients">04</div>
+              <div class="stat-note"><span class="note-dot purple"></span>Kunjungan terjadwal</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Menunggu</span><span class="stat-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span></div>
+              <div class="stat-value" id="waiting-patients">02</div>
+              <div class="stat-note"><span class="note-dot orange"></span>Perlu ditangani</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Selesai diperiksa</span><span class="stat-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7 10 17l-5-5" /><path d="M12 3a9 9 0 1 0 9 9" /></svg></span></div>
+              <div class="stat-value" id="completed-patients">01</div>
+              <div class="stat-note"><span class="note-dot blue-dot"></span>Hari ini</div>
+            </article>
+          </section>
+
+          <section class="patients-panel" id="daftar-pasien">
+            <div class="panel-heading">
+              <div>
+                <h2>Daftar pasien</h2>
+                <p>Kelola dan pantau data kunjungan pasien.</p>
+              </div>
+              <button class="secondary-button" id="export-button" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" /></svg>
+                Ekspor data
+              </button>
+            </div>
+            <div class="table-toolbar">
+              <label class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+                <input id="patient-search" type="search" placeholder="Cari nama atau ID pasien..." aria-label="Cari pasien" />
+                <kbd>⌘ K</kbd>
+              </label>
+              <div class="toolbar-right">
+                <label class="filter-label" for="status-filter">Status:</label>
+                <select id="status-filter" aria-label="Filter berdasarkan status">
+                  <option value="Semua">Semua</option>
+                  <option value="Menunggu">Menunggu</option>
+                  <option value="Dalam pemeriksaan">Dalam pemeriksaan</option>
+                  <option value="Selesai">Selesai</option>
+                </select>
+                <button class="filter-button" id="clear-filters" type="button" aria-label="Bersihkan filter">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M7 12h10m-7 7h4" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">NAMA PASIEN</th>
+                    <th scope="col">ID PASIEN</th>
+                    <th scope="col">TANGGAL KUNJUNGAN</th>
+                    <th scope="col">KELUHAN</th>
+                    <th scope="col">STATUS</th>
+                    <th scope="col"><span class="sr-only">Aksi</span></th>
+                  </tr>
+                </thead>
+                <tbody id="patient-table-body"></tbody>
+              </table>
+              <div class="empty-state" id="empty-state" hidden>
+                <span class="empty-icon" aria-hidden="true">⌕</span>
+                <strong>Pasien tidak ditemukan</strong>
+                <p>Coba ubah kata kunci atau filter status.</p>
+              </div>
+            </div>
+            <div class="table-footer">
+              <span id="results-label">Menampilkan 6 pasien</span>
+              <span class="privacy-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>Data demo hanya tersimpan selama halaman dibuka</span>
+            </div>
+          </section>
+
+          <footer class="page-footer">
+            <span>© <span id="current-year"></span> Klinik Sehat</span>
+            <span>Dashboard administrasi klinik</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="patient-dialog" id="patient-dialog" aria-labelledby="dialog-title">
+      <form class="patient-form" id="patient-form">
+        <div class="dialog-heading">
+          <div>
+            <div class="eyebrow">DATA PASIEN</div>
+            <h2 id="dialog-title">Tambah pasien baru</h2>
+            <p>Lengkapi informasi dasar pasien di bawah ini.</p>
+          </div>
+          <button class="icon-button close-dialog" type="button" id="close-patient-form" aria-label="Tutup formulir">×</button>
+        </div>
+        <div class="form-grid">
+          <label class="form-field full-field">
+            <span>Nama lengkap <i>*</i></span>
+            <input name="name" type="text" placeholder="Contoh: Andi Pratama" required maxlength="80" autocomplete="name" />
+          </label>
+          <label class="form-field">
+            <span>Tanggal kunjungan <i>*</i></span>
+            <input name="visitDate" type="date" required />
+          </label>
+          <label class="form-field">
+            <span>Jenis kelamin <i>*</i></span>
+            <select name="gender" required>
+              <option value="">Pilih jenis kelamin</option>
+              <option value="Laki-laki">Laki-laki</option>
+              <option value="Perempuan">Perempuan</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </label>
+          <label class="form-field full-field">
+            <span>Keluhan utama <i>*</i></span>
+            <textarea name="complaint" placeholder="Tuliskan keluhan utama pasien..." rows="3" required maxlength="160"></textarea>
+          </label>
+          <label class="form-field full-field">
+            <span>Status kunjungan</span>
+            <select name="status">
+              <option value="Menunggu">Menunggu</option>
+              <option value="Dalam pemeriksaan">Dalam pemeriksaan</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-privacy">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+          Data formulir ini hanya tersedia sementara di halaman ini dan tidak disimpan ke server.
+        </div>
+        <div class="form-actions">
+          <button class="secondary-button" id="cancel-patient-form" type="button">Batal</button>
+          <button class="primary-button" type="submit">Simpan pasien <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
